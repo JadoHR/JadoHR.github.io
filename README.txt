@@ -21,3 +21,13 @@ Add gallery photos
   2. In assets/data.js, list them in that album's photos:
        photos: ["talk.jpg", "group.jpg"]
   The first photo shows large; all photos open in the viewer.
+
+Live site
+  https://jadohr.github.io   (repo: github.com/JadoHR/JadoHR.github.io)
+  To publish changes, in this folder run:
+      git add -A
+      git commit -m "Update portfolio"
+      git push
+  The site updates about 1 minute later.
+  If you change style.css / data.js / scene.js / app.js, raise the ?v=3
+  number in index.html (e.g. ?v=4) so visitors' browsers load the new files.
