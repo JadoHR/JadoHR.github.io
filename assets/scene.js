@@ -183,7 +183,7 @@
 
     // --- labels (YOLO-style tags) — cap the count to stay readable
     ctx.font = `${10.5 * DPR}px "JetBrains Mono", monospace`;
-    labels.slice(0, scrollP > .45 ? 0 : 6).forEach(({ g, c, rx, lit }) => {
+    labels.slice(0, (scrollP > .45 || mobile) ? 0 : 6).forEach(({ g, c, rx, lit }) => {
       const txt = `${g.cls.name} ${g.conf}`;
       const w = ctx.measureText(txt).width + 10 * DPR, h = 16 * DPR;
       const x = c[0] - w / 2, y = c[1] - rx - h - 6 * DPR;
