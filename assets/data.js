@@ -37,12 +37,13 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Laboratory Assistant",
-    org: "Integrated Manufacturing System Laboratory, UII",
+    role: "Laboratory Trainee",
+    org: "Integrated Manufacturing System Laboratory (SIMAN), UII",
     when: "May 2024 – Jan 2025",
     tag: "PPIC · Manufacturing",
     points: [
-      "Supported 10+ Production Planning & Inventory Control projects: forecasting, scheduling, inventory and manufacturing optimisation.",
+      "Completed and passed all required laboratory trainings in Production Planning & Inventory Control (PPIC) and integrated manufacturing systems.",
+      "Contributed to 10+ PPIC projects — forecasting, scheduling, inventory and manufacturing optimisation — and 3+ collaborative lab and research projects.",
       "Organising committee of SIMAN Talks 2024 — Product Development: Process & Model."
     ]
   },
@@ -169,9 +170,9 @@ const GALLERY = [
     photos: ["ibpc-2025-05.jpg", "ibpc-2025-04.jpg", "ibpc-2025-06.jpg", "ibpc-2025-03.jpg", "ibpc-2025-01.jpg"]
   },
   {
-    folder: "siman-lab", title: "SIMAN Lab", tag: "Lab Assistant",
+    folder: "siman-lab", title: "SIMAN Lab", tag: "Lab Trainee",
     when: "May 2024 – Jan 2025", where: "Integrated Manufacturing System Laboratory, UII",
-    note: "Lab assistant for PPIC practicums and organising committee of SIMAN Talks 2024.",
+    note: "Laboratory trainee — completed all required PPIC and manufacturing-systems trainings, and served on the organising committee of SIMAN Talks 2024.",
     photos: ["siman-lab-02.jpg", "siman-lab-04.jpg", "siman-lab-03.jpg", "siman-lab-14.jpg", "siman-lab-15.jpg", "siman-lab-01.jpg", "siman-lab-09.jpg", "siman-lab-13.jpg", "siman-lab-05.jpg"]
   }
 ];

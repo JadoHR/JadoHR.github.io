@@ -68,9 +68,18 @@
     vy = ((e.clientX - r.left) / r.width - .5) * .02; vx = -((e.clientY - r.top) / r.height - .5) * .02;
   });
   ow.addEventListener('mouseleave', () => { vx = .0018; vy = .004; });
+  // phones: show the skills as a flat tag list instead of the 3D sphere
+  const flatMQ = matchMedia('(max-width:560px)');
+  const setFlat = () => {
+    ow.classList.toggle('flat', flatMQ.matches);
+    if (flatMQ.matches) tags.forEach(t => { t.el.style.transform = ''; t.el.style.opacity = ''; t.el.style.zIndex = ''; });
+  };
+  setFlat(); flatMQ.addEventListener('change', setFlat);
   (function spin() {
+    if (flatMQ.matches) return requestAnimationFrame(spin);
     ax += vx; ay += vy;
-    const rad = Math.min(ow.clientWidth, ow.clientHeight) * .42;
+    // keep the widest tags inside the box on narrow phones
+    const rad = Math.max(60, Math.min(ow.clientWidth / 2 - (ow.clientWidth < 500 ? 62 : 20), ow.clientHeight * .42));
     const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
     for (const t of tags) {
       const x1 = t.x * cy + t.z * sy, z1 = -t.x * sy + t.z * cy;
