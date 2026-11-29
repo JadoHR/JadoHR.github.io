@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jean De Dieu Habumuremyi — Industrial Engineer · Vision AI for Agriculture</title>
 <meta name="description" content="Portfolio of Jean De Dieu Habumuremyi — Industrial Engineering, data analytics, and YOLO-based quality inspection for agriculture.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea">
+<!-- light is the default; a visitor's own choice (saved after they click the switch) wins -->
+<script>(function(){try{var t=localStorage.getItem('jdh-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f0c'/><ellipse cx='32' cy='32' rx='11' ry='20' fill='none' stroke='%23d8b76a' stroke-width='4' transform='rotate(30 32 32)'/></svg>">
 </head>
 <body>
@@ -26,13 +30,21 @@
   <a href="#top" class="brand"><span class="brand-mark"></span>JDH<span class="brand-dim">/eng</span></a>
   <nav>
     <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#research">Research</a>
+    <a href="#awards">Awards</a>
     <a href="#experience">Experience</a>
-    <a href="#work">Work</a>
-    <a href="#certificates">Certificates</a>
+    <a href="#skills">Skills</a>
     <a href="#gallery">Gallery</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </nav>
-  <button class="menu" id="menu" aria-label="Menu"><span></span><span></span></button>
+  <div class="nav-tools">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 14.3A8.5 8.5 0 0 1 9.7 3a.6.6 0 0 0-.8-.7A10 10 0 1 0 21.7 15.1a.6.6 0 0 0-.7-.8Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
+    <button class="menu" id="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
 </header>
 
 <main id="top">
@@ -48,14 +60,14 @@
     <p class="lead">Industrial Engineer building <b>vision AI</b> that inspects food the way a factory inspects parts — grain by grain, measured, explainable.</p>
     <div class="typer mono" aria-live="polite"><span class="prompt">&gt;</span> <span id="typer"></span><span class="caret"></span></div>
     <div class="hero-cta">
-      <a href="#work" class="btn btn-primary">See the work <i>→</i></a>
+      <a href="#research" class="btn btn-primary">See the research <i>→</i></a>
       <a href="assets/Jean_De_Dieu_Habumuremyi_CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download CV</a>
     </div>
     <ul class="hero-stats">
       <li><b data-count="1000" data-suffix="+">0</b><span>rice kernels annotated</span></li>
       <li><b data-count="3.85" data-dec="2">0</b><span>GPA / 4.0</span></li>
       <li><b data-count="30" data-suffix="+">0</b><span>BI dashboards shipped</span></li>
-      <li><b data-count="26" data-suffix="">0</b><span>certificates &amp; awards</span></li>
+      <li><b data-count="26" id="certCount">0</b><span>certificates &amp; awards</span></li>
     </ul>
   </div>
 
@@ -82,31 +94,7 @@
   <a href="#about" class="scroll-hint mono">scroll <span></span></a>
 </section>
 
-<!-- ============ AFFILIATIONS ============ -->
-<section class="affil reveal" aria-label="Affiliated institutions">
-  <p class="mono kicker">Affiliated institutions</p>
-  <div class="affil-row">
-    <a class="affil-card tilt" data-tilt="6" href="https://www.dyu.edu.tw/" target="_blank" rel="noopener">
-      <div class="affil-seal seal-dyu"><span>DYU</span></div>
-      <div>
-        <h3>Da-Yeh University</h3>
-        <p>D Infinity Studio · Changhua, Taiwan</p>
-        <span class="chip">IIPP Research Intern · PI Prof. Yuh-Wen Chen</span>
-      </div>
-    </a>
-    <div class="affil-link" aria-hidden="true"><span></span><span></span><span></span></div>
-    <a class="affil-card tilt" data-tilt="6" href="https://www.uii.ac.id/" target="_blank" rel="noopener">
-      <div class="affil-seal seal-uii"><span>UII</span></div>
-      <div>
-        <h3>Universitas Islam Indonesia</h3>
-        <p>Industrial Engineering · Yogyakarta, Indonesia</p>
-        <span class="chip">B.Eng. 2023 – 2027 · GPA 3.85</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
+<!-- ============ 01 ABOUT ============ -->
 <section id="about" class="section about">
   <div class="section-head reveal">
     <span class="num mono">01</span>
@@ -116,58 +104,62 @@
     <div class="about-copy reveal">
       <p>I’m a CAPM®-certified Industrial Engineering student from Rwanda, studying in Indonesia and researching in Taiwan. My work sits between <b>operations research</b>, <b>data analytics</b> and <b>computer vision</b>: I like taking a messy physical process — a production line, a warehouse network, a tray of rice — and turning it into something you can measure, optimise and trust.</p>
       <p>Right now I’m in Taiwan on the <b>International Internship Pilot Program (IIPP)</b>, building a YOLO-based inspection pipeline that grades rice kernel-by-kernel for a partner rice mill — from lighting setup and annotation to automated quality reports.</p>
-      <div class="langs">
-        <span>Kinyarwanda <small>native</small></span>
-        <span>English <small>C2</small></span>
-        <span>French <small>B2</small></span>
-        <span>Bahasa Indonesia <small>B2</small></span>
-      </div>
     </div>
-
-    <div class="orbit-wrap reveal" aria-label="Skills">
-      <div class="orbit" id="orbit"></div>
-      <div class="orbit-core mono">skill<br>stack</div>
-    </div>
-  </div>
-
-  <div class="skill-cards">
-    <article class="skill-card reveal tilt" data-tilt="8">
-      <div class="ic">⌬</div><h3>Vision AI</h3>
-      <p>YOLO11 instance segmentation, Roboflow, OpenCV, dataset design, COCO / YOLO-seg export, edge deployment (Jetson).</p>
-    </article>
-    <article class="skill-card reveal tilt" data-tilt="8">
-      <div class="ic">⟁</div><h3>Operations Research</h3>
-      <p>Production scheduling, facility location, supply-chain optimisation, forecasting, lean manufacturing.</p>
-    </article>
-    <article class="skill-card reveal tilt" data-tilt="8">
-      <div class="ic">◫</div><h3>Data &amp; BI</h3>
-      <p>Python (Pandas, NumPy, scikit-learn), SQL, R, Power BI, Tableau, Excel — ML, clustering, PCA, EDA, ETL.</p>
-    </article>
-    <article class="skill-card reveal tilt" data-tilt="8">
-      <div class="ic">◎</div><h3>Project Delivery</h3>
-      <p>CAPM®, PMBOK 7, Agile / Scrum / Kanban, risk management, multidisciplinary EV engineering team.</p>
-    </article>
+    <aside class="facts glass reveal" aria-label="At a glance">
+      <p class="mono kicker">At a glance</p>
+      <dl>
+        <div><dt>From</dt><dd>Rwanda</dd></div>
+        <div><dt>Studying</dt><dd>Industrial Engineering, UII — Indonesia</dd></div>
+        <div><dt>Researching</dt><dd>Vision AI for rice inspection, Da-Yeh University — Taiwan</dd></div>
+        <div><dt>Focus</dt><dd>Computer vision · Operations research · Data analytics</dd></div>
+        <div><dt>Open to</dt><dd>Research collaborations &amp; graduate opportunities</dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
 
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience" class="section">
+<!-- ============ 02 EDUCATION ============ -->
+<section id="education" class="section">
   <div class="section-head reveal">
     <span class="num mono">02</span>
-    <h2>Experience</h2>
+    <h2>Education</h2>
   </div>
-  <div class="timeline" id="timeline"></div>
+  <div class="edu-grid">
+    <a class="edu-card reveal tilt" data-tilt="5" href="https://www.uii.ac.id/" target="_blank" rel="noopener">
+      <div class="affil-seal seal-uii"><span>UII</span></div>
+      <div class="edu-body">
+        <p class="edu-when mono">Sep 2023 – May 2027 (Expected)</p>
+        <h3>Universitas Islam Indonesia</h3>
+        <p class="edu-deg">Bachelor of Industrial Engineering</p>
+        <p class="edu-place">Yogyakarta, Indonesia</p>
+        <div class="edu-chips"><span class="chip">GPA 3.85 / 4.0</span><span class="chip">CAPM® certified</span></div>
+      </div>
+    </a>
+    <a class="edu-card reveal tilt" data-tilt="5" href="https://www.dyu.edu.tw/" target="_blank" rel="noopener">
+      <div class="affil-seal seal-dyu"><span>DYU</span></div>
+      <div class="edu-body">
+        <p class="edu-when mono">Nov 2026 – Jan 2027 <span class="live-tag">ongoing</span></p>
+        <h3>Da-Yeh University</h3>
+        <p class="edu-deg">International Internship Pilot Program (IIPP) — Research Intern</p>
+        <p class="edu-place">D Infinity Studio · Changhua, Taiwan</p>
+        <div class="edu-chips"><span class="chip">PI: Prof. Yuh-Wen Chen</span><span class="chip">Funded by NSTC, Taiwan</span></div>
+      </div>
+    </a>
+  </div>
 </section>
 
-<!-- ============ WORK ============ -->
-<section id="work" class="section">
+<!-- ============ 03 RESEARCH & PUBLICATIONS ============ -->
+<section id="research" class="section">
   <div class="section-head reveal">
     <span class="num mono">03</span>
-    <h2>Research &amp; selected work</h2>
+    <h2>Research &amp; publications</h2>
   </div>
 
+  <p class="mono kicker reveal">Publications &amp; conferences</p>
+  <div class="pubs" id="pubs"></div>
+
+  <p class="mono kicker reveal">Current research · Grain-by-grain rice inspection</p>
   <div class="pipeline reveal" aria-label="Rice inspection pipeline">
-    <p class="mono kicker">Featured pipeline · Grain-by-grain rice inspection</p>
     <ol>
       <li><span class="mono">01</span><b>Capture</b><small>front + back lighting</small></li>
       <li><span class="mono">02</span><b>Segment</b><small>YOLO11-seg masks</small></li>
@@ -177,26 +169,81 @@
     </ol>
   </div>
 
+  <p class="mono kicker reveal">Research projects</p>
   <div class="projects" id="projects"></div>
 </section>
 
-<!-- ============ CERTIFICATES ============ -->
-<section id="certificates" class="section">
+<!-- ============ 04 AWARDS & CERTIFICATIONS ============ -->
+<section id="awards" class="section">
   <div class="section-head reveal">
     <span class="num mono">04</span>
-    <h2>Awards &amp; certificates</h2>
+    <h2>Awards &amp; certifications</h2>
   </div>
 
   <div class="highlights" id="highlights"></div>
 
-  <div class="filters reveal" id="filters" role="tablist"></div>
-  <div class="cert-grid" id="certGrid"></div>
+  <div class="library-head reveal">
+    <p class="mono kicker">Certificate library</p>
+    <p class="library-note">Courses, workshops and seminars — grouped by topic. Open a folder to browse.</p>
+  </div>
+  <div class="folders" id="folders"></div>
+  <div class="folder-panel" id="folderPanel" hidden></div>
 </section>
 
-<!-- ============ GALLERY ============ -->
-<section id="gallery" class="section">
+<!-- ============ 05 EXPERIENCE ============ -->
+<section id="experience" class="section">
   <div class="section-head reveal">
     <span class="num mono">05</span>
+    <h2>Experience</h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- ============ 06 SKILLS ============ -->
+<section id="skills" class="section">
+  <div class="section-head reveal">
+    <span class="num mono">06</span>
+    <h2>Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-cards">
+      <article class="skill-card reveal tilt" data-tilt="8">
+        <div class="ic">⌬</div><h3>Vision AI</h3>
+        <p>YOLO11 instance segmentation, Roboflow, OpenCV, dataset design, COCO / YOLO-seg export, edge deployment (Jetson).</p>
+      </article>
+      <article class="skill-card reveal tilt" data-tilt="8">
+        <div class="ic">⟁</div><h3>Operations Research</h3>
+        <p>Production scheduling, facility location, supply-chain optimisation, forecasting, lean manufacturing.</p>
+      </article>
+      <article class="skill-card reveal tilt" data-tilt="8">
+        <div class="ic">◫</div><h3>Data &amp; BI</h3>
+        <p>Python (Pandas, NumPy, scikit-learn), SQL, R, Power BI, Tableau, Excel — ML, clustering, PCA, EDA, ETL.</p>
+      </article>
+      <article class="skill-card reveal tilt" data-tilt="8">
+        <div class="ic">◎</div><h3>Project Delivery</h3>
+        <p>CAPM®, PMBOK 7, Agile / Scrum / Kanban, risk management, multidisciplinary EV engineering team.</p>
+      </article>
+    </div>
+    <div class="orbit-wrap reveal" aria-label="Tools and methods">
+      <div class="orbit" id="orbit"></div>
+      <div class="orbit-core mono">skill<br>stack</div>
+    </div>
+  </div>
+  <div class="langs reveal">
+    <p class="mono kicker">Languages</p>
+    <div class="lang-row">
+      <span>Kinyarwanda <small>Native</small></span>
+      <span>English <small>C1 · Advanced</small></span>
+      <span>French <small>B2</small></span>
+      <span>Bahasa Indonesia <small>B2</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 GALLERY ============ -->
+<section id="gallery" class="section">
+  <div class="section-head reveal">
+    <span class="num mono">07</span>
     <h2>Gallery</h2>
   </div>
   <div class="albums" id="albums"></div>
@@ -236,8 +283,8 @@
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
 </div>
 
-<script src="assets/data.js?v=4"></script>
-<script src="assets/scene.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/data.js?v=5"></script>
+<script src="assets/scene.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

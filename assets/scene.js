@@ -10,10 +10,11 @@
   const R = 260;                     // tray radius (world units)
   const N = innerWidth < 760 ? 170 : 300;
   const CLASSES = [
-    { name: 'rice',    p: .86, fill: [244, 236, 214], line: [127, 208, 138] },
-    { name: 'chalky',  p: .05, fill: [255, 255, 255], line: [111, 211, 224] },
-    { name: 'heat',    p: .05, fill: [214, 160, 92],  line: [241, 196, 110] },
-    { name: 'damaged', p: .04, fill: [196, 150, 110], line: [224, 121, 79] }
+    // line = outline colour on dark theme, lineL = on light theme
+    { name: 'rice',    p: .86, fill: [244, 236, 214], line: [127, 208, 138], lineL: [34, 139, 72] },
+    { name: 'chalky',  p: .05, fill: [255, 255, 255], line: [111, 211, 224], lineL: [18, 132, 156] },
+    { name: 'heat',    p: .05, fill: [214, 160, 92],  line: [241, 196, 110], lineL: [178, 118, 12] },
+    { name: 'damaged', p: .04, fill: [196, 150, 110], line: [224, 121, 79],  lineL: [196, 74, 34] }
   ];
   function pickClass() {
     let r = Math.random(), a = 0;
@@ -74,6 +75,9 @@
     const t = (now - t0) / 1000;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    const light = document.documentElement.dataset.theme !== 'dark';
+    const GOLD = light ? '150,108,24' : '216,183,106';
+    const lineOf = c => light ? c.lineL : c.line;
 
     smx += (mx - smx) * .05; smy += (my - smy) * .05;
     const mobile = innerWidth < 1000;
@@ -95,7 +99,7 @@
         const a = i / 96 * Math.PI * 2, p = proj(Math.cos(a) * rr, 4, Math.sin(a) * rr);
         i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
       }
-      ctx.strokeStyle = ring === 0 ? 'rgba(216,183,106,.35)' : `rgba(216,183,106,${.12 - ring * .035})`;
+      ctx.strokeStyle = ring === 0 ? `rgba(${GOLD},${light ? .5 : .35})` : `rgba(${GOLD},${(light ? .2 : .12) - ring * .035})`;
       ctx.lineWidth = (ring === 0 ? 1.5 : 1) * DPR;
       ctx.setLineDash(ring === 2 ? [4 * DPR, 8 * DPR] : []);
       ctx.stroke();
@@ -108,7 +112,7 @@
       const a1 = proj(Math.cos(a) * (R + 44), 4, Math.sin(a) * (R + 44));
       const a2 = proj(Math.cos(a) * (R + (i % 6 ? 50 : 58)), 4, Math.sin(a) * (R + (i % 6 ? 50 : 58)));
       ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]);
-      ctx.strokeStyle = 'rgba(216,183,106,.22)'; ctx.lineWidth = DPR; ctx.stroke();
+      ctx.strokeStyle = `rgba(${GOLD},${light ? .32 : .22})`; ctx.lineWidth = DPR; ctx.stroke();
     }
 
     // --- scan beam position (world x), sweeps back and forth
@@ -137,7 +141,7 @@
 
       // shadow
       ctx.beginPath(); ctx.ellipse(c[0] + 2 * DPR, c[1] + 3 * DPR, rx, ry, ang, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0,0,0,${.35 * depthA})`; ctx.fill();
+      ctx.fillStyle = `rgba(${light ? '70,55,25' : '0,0,0'},${(light ? .16 : .35) * depthA})`; ctx.fill();
 
       // body
       ctx.beginPath(); ctx.ellipse(c[0], c[1], rx, ry, ang, 0, Math.PI * 2);
@@ -146,6 +150,7 @@
       grd.addColorStop(0, rgba(f, .95 * depthA));
       grd.addColorStop(1, rgba([f[0] * .72, f[1] * .72, f[2] * .7].map(Math.round), .9 * depthA));
       ctx.fillStyle = grd; ctx.fill();
+      if (light) { ctx.strokeStyle = `rgba(120,95,50,${.42 * depthA})`; ctx.lineWidth = .8 * DPR; ctx.stroke(); }
 
       // damaged spot
       if (g.cls.name === 'damaged') {
@@ -161,8 +166,8 @@
       // detection outline (segmentation mask)
       if (lit > 0) {
         ctx.beginPath(); ctx.ellipse(c[0], c[1], rx + 2.2 * DPR, ry + 2.2 * DPR, ang, 0, Math.PI * 2);
-        ctx.strokeStyle = rgba(g.cls.line, lit); ctx.lineWidth = 1.6 * DPR; ctx.stroke();
-        ctx.fillStyle = rgba(g.cls.line, .18 * lit); ctx.fill();
+        ctx.strokeStyle = rgba(lineOf(g.cls), lit); ctx.lineWidth = 1.6 * DPR; ctx.stroke();
+        ctx.fillStyle = rgba(lineOf(g.cls), .18 * lit); ctx.fill();
         if (lit > .55 && (g.cls.name !== 'rice' || g.spot < .05)) labels.push({ g, c, rx, ry, lit });
       }
     }
@@ -174,11 +179,12 @@
       const q1 = proj(xs, -120, -zr), q2 = proj(xs, -120, zr);
       ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(q2[0], q2[1]); ctx.lineTo(q1[0], q1[1]); ctx.closePath();
       const gg = ctx.createLinearGradient((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, (q1[0] + q2[0]) / 2, (q1[1] + q2[1]) / 2);
-      gg.addColorStop(0, 'rgba(127,208,138,.20)'); gg.addColorStop(1, 'rgba(127,208,138,0)');
+      const BEAM = light ? '34,139,72' : '127,208,138';
+      gg.addColorStop(0, `rgba(${BEAM},${light ? .16 : .20})`); gg.addColorStop(1, `rgba(${BEAM},0)`);
       ctx.fillStyle = gg; ctx.fill();
       ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
-      ctx.strokeStyle = 'rgba(160,240,170,.9)'; ctx.lineWidth = 1.6 * DPR;
-      ctx.shadowColor = 'rgba(127,208,138,.9)'; ctx.shadowBlur = 16 * DPR; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = light ? 'rgba(34,139,72,.85)' : 'rgba(160,240,170,.9)'; ctx.lineWidth = 1.6 * DPR;
+      ctx.shadowColor = `rgba(${BEAM},.9)`; ctx.shadowBlur = 16 * DPR; ctx.stroke(); ctx.shadowBlur = 0;
     }
 
     // --- labels (YOLO-style tags) — cap the count to stay readable
@@ -188,10 +194,10 @@
       const w = ctx.measureText(txt).width + 10 * DPR, h = 16 * DPR;
       const x = c[0] - w / 2, y = c[1] - rx - h - 6 * DPR;
       ctx.globalAlpha = Math.min(1, lit * 1.4);
-      ctx.fillStyle = rgba(g.cls.line, .95); ctx.fillRect(x, y, w, h);
-      ctx.fillStyle = '#071009'; ctx.fillText(txt, x + 5 * DPR, y + 11.5 * DPR);
+      ctx.fillStyle = rgba(lineOf(g.cls), .95); ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = light ? '#ffffff' : '#071009'; ctx.fillText(txt, x + 5 * DPR, y + 11.5 * DPR);
       ctx.beginPath(); ctx.moveTo(c[0], y + h); ctx.lineTo(c[0], c[1] - rx * .6);
-      ctx.strokeStyle = rgba(g.cls.line, .8); ctx.lineWidth = DPR; ctx.stroke();
+      ctx.strokeStyle = rgba(lineOf(g.cls), .8); ctx.lineWidth = DPR; ctx.stroke();
       ctx.globalAlpha = 1;
     });
 
@@ -201,7 +207,7 @@
       const p = proj(d.x, d.y, d.z);
       if (p[3] <= 0) continue;
       ctx.beginPath(); ctx.arc(p[0], p[1], d.s * p[3] * DPR, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(241,220,164,${.35 * p[3]})`; ctx.fill();
+      ctx.fillStyle = light ? `rgba(150,108,24,${.28 * p[3]})` : `rgba(241,220,164,${.35 * p[3]})`; ctx.fill();
     }
 
     requestAnimationFrame(frame);

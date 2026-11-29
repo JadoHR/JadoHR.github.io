@@ -36,8 +36,24 @@
     del = false; pi = (pi + 1) % phrases.length; setTimeout(type, 300);
   })();
 
+  /* ---------- theme (light default; the visitor's choice is remembered) ---------- */
+  const root = document.documentElement, tbtn = $('#themeToggle');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  function applyThemeUI() {
+    const dark = root.dataset.theme === 'dark';
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    tbtn.setAttribute('aria-label', label); tbtn.title = label;
+    if (metaTheme) metaTheme.content = dark ? '#07090a' : '#f5f2ea';
+  }
+  tbtn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('jdh-theme', root.dataset.theme); } catch (e) {}
+    applyThemeUI();
+  });
+  applyThemeUI();
+
   /* ---------- stats ---------- */
-  const certCount = $('[data-count="26"]'); if (certCount) certCount.dataset.count = CERTS.length;
+  const certCount = $('#certCount'); if (certCount) certCount.dataset.count = CERTS.length;
   function countUp(el) {
     const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
     const t0 = performance.now(), dur = 1600;
@@ -104,6 +120,25 @@
       </article>
     </div>`).join('');
 
+  /* ---------- publications ---------- */
+  $('#pubs').innerHTML = PUBLICATIONS.map(p => {
+    const ci = CERTS.findIndex(c => c.thumb === p.cert);
+    const authors = p.authors.map(a => a === p.me ? `<b>${esc(a)}</b>` : esc(a)).join(', ');
+    return `<article class="pub reveal">
+      <div class="pub-ic">PDF</div>
+      <div>
+        <p class="pub-type">${esc(p.type)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p class="pub-authors">${authors}</p>
+        <p class="pub-venue">${esc(p.venue)} · ${esc(p.place)} · ${esc(p.date)}</p>
+        <div class="pub-actions">
+          ${ci >= 0 ? `<button class="btn btn-ghost sm" data-cert="${ci}">View certificate</button>` : ''}
+          ${p.album ? `<a class="btn btn-ghost sm" href="#gallery">Conference photos ↓</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
   /* ---------- projects ---------- */
   $('#projects').innerHTML = PROJECTS.map(p => `
     <article class="proj reveal tilt ${p.feature ? 'feature' : ''}" data-tilt="5">
@@ -113,26 +148,54 @@
       <div class="stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
     </article>`).join('');
 
-  /* ---------- certificates ---------- */
-  const stars = CERTS.filter(c => c.star);
-  $('#highlights').innerHTML = stars.map(c => `
-    <article class="hl reveal tilt" data-tilt="7" data-i="${CERTS.indexOf(c)}">
+  /* ---------- awards: featured + certificate folders ---------- */
+  const certItem = i => ({ i, img: THUMB(CERTS[i].thumb), title: CERTS[i].title, meta: `${CERTS[i].org} · ${CERTS[i].date}`, href: CERT(CERTS[i].file) });
+  const featured = CERTS.map((c, i) => i).filter(i => CERTS[i].featured);
+  $('#highlights').innerHTML = featured.map(i => {
+    const c = CERTS[i];
+    return `<article class="hl reveal tilt" data-tilt="7" data-hl="${i}">
       <img src="${THUMB(c.thumb)}" alt="${esc(c.title)}" loading="lazy">
       <div class="hl-cap"><span class="medal">${esc(c.badge || '★')}</span><h3>${esc(c.title)}</h3><p>${esc(c.org)} · ${esc(c.date)}</p></div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
-  const cats = ['All', ...new Set(CERTS.map(c => c.cat))];
-  $('#filters').innerHTML = cats.map((c, i) =>
-    `<button class="${i ? '' : 'on'}" data-cat="${esc(c)}">${esc(c)}<i>${c === 'All' ? CERTS.length : CERTS.filter(x => x.cat === c).length}</i></button>`).join('');
-  $('#certGrid').innerHTML = CERTS.map((c, i) => `
-    <article class="cert reveal" data-cat="${esc(c.cat)}" data-i="${i}">
-      <div class="th"><img src="${THUMB(c.thumb)}" alt="${esc(c.title)}" loading="lazy"></div>
-      <div class="meta"><em>${esc(c.cat)} · ${esc(c.date)}</em><b>${esc(c.title)}</b><span>${esc(c.org)}</span></div>
-    </article>`).join('');
-  $('#filters').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
-    $$('.cert').forEach(el => el.classList.toggle('hide', b.dataset.cat !== 'All' && el.dataset.cat !== b.dataset.cat));
+  const inFolder = id => CERTS.map((c, i) => i).filter(i => CERTS[i].folder === id);
+  $('#folders').innerHTML = FOLDERS.map(f => {
+    const idx = inFolder(f.id);
+    return `<button class="folder reveal" data-folder="${esc(f.id)}" aria-expanded="false">
+      <div class="folder-peek">${idx.slice(0, 3).map(i => `<img src="${THUMB(CERTS[i].thumb)}" alt="" loading="lazy">`).join('')}</div>
+      <div class="folder-top"><span class="folder-ic">${esc(f.icon)}</span><span class="folder-count">${idx.length}</span></div>
+      <h3>${esc(f.name)}</h3>
+      <p>${esc(f.note)}</p>
+      <span class="folder-open">Open folder →</span>
+    </button>`;
+  }).join('');
+
+  const panel = $('#folderPanel');
+  let openFolder = null;
+  function showFolder(id) {
+    $$('.folder').forEach(b => { const on = b.dataset.folder === id; b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); });
+    if (!id) { panel.hidden = true; openFolder = null; return; }
+    const f = FOLDERS.find(x => x.id === id), idx = inFolder(id);
+    openFolder = id;
+    panel.innerHTML = `<div class="fp-head"><h3><span>${esc(f.icon)}</span>${esc(f.name)} <small class="mono" style="color:var(--dim);font-size:13px;font-weight:400">· ${idx.length}</small></h3>
+        <button class="fp-close" type="button">Close ✕</button></div>
+      <div class="fp-list">${idx.map((i, k) => `<button class="fp-item" type="button" data-fi="${k}">
+        <img src="${THUMB(CERTS[i].thumb)}" alt="" loading="lazy">
+        <div><em>${esc(CERTS[i].date)}</em><b>${esc(CERTS[i].title)}</b><span>${esc(CERTS[i].org)}</span></div></button>`).join('')}</div>`;
+    panel.hidden = false;
+    panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
+    const r = panel.getBoundingClientRect();
+    if (r.top > innerHeight * .7 || r.top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  $('#folders').addEventListener('click', e => {
+    const b = e.target.closest('.folder'); if (!b) return;
+    showFolder(openFolder === b.dataset.folder ? null : b.dataset.folder);
+  });
+  panel.addEventListener('click', e => {
+    if (e.target.closest('.fp-close')) return showFolder(null);
+    const it = e.target.closest('.fp-item'); if (!it) return;
+    open(inFolder(openFolder).map(certItem), +it.dataset.fi);
   });
 
   /* ---------- gallery ---------- */
@@ -164,21 +227,16 @@
     cur = (i + set.length) % set.length; const it = set[cur];
     $('#lbImg').src = it.img; $('#lbTitle').textContent = it.title; $('#lbMeta').textContent = it.meta;
     $('#lbOpen').href = it.href; $('#lbOpen').style.display = it.href ? '' : 'none';
+    const many = set.length > 1;
+    $('#lbPrev').style.display = many ? '' : 'none'; $('#lbNext').style.display = many ? '' : 'none';
   }
   function open(list, i) { set = list; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); }
   function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
-  const certSet = () => {
-    const vis = $$('.cert:not(.hide)').map(el => +el.dataset.i);
-    return vis.map(i => ({ i, img: THUMB(CERTS[i].thumb), title: CERTS[i].title, meta: `${CERTS[i].org} · ${CERTS[i].date}`, href: CERT(CERTS[i].file) }));
-  };
   document.addEventListener('click', e => {
-    const c = e.target.closest('.cert, .hl');
-    if (c) {
-      const i = +c.dataset.i;
-      let list = certSet(); let k = list.findIndex(x => x.i === i);
-      if (k < 0) { list = CERTS.map((x, j) => ({ i: j, img: THUMB(x.thumb), title: x.title, meta: `${x.org} · ${x.date}`, href: CERT(x.file) })); k = i; }
-      return open(list, k);
-    }
+    const h = e.target.closest('.hl');
+    if (h) { const list = featured.map(certItem); return open(list, featured.indexOf(+h.dataset.hl)); }
+    const pc = e.target.closest('[data-cert]');
+    if (pc) return open([certItem(+pc.dataset.cert)], 0);
     const g = e.target.closest('.shot');
     if (g) open(albumSet(+g.dataset.a), +g.dataset.k);
   });

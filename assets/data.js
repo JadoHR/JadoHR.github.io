@@ -2,6 +2,9 @@
    PORTFOLIO CONTENT — edit this file to update the site.
    Adding gallery photos: drop images into /gallery/<folder>/
    and list the file names in GALLERY[...].photos below.
+   Adding a certificate: put the file in assets/certs/files and a
+   preview image in assets/certs/thumbs, then add a line to CERTS with
+   the folder it belongs to (see FOLDERS), or featured: true.
    ============================================================ */
 
 const LINKS = {
@@ -60,19 +63,27 @@ const EXPERIENCE = [
   }
 ];
 
+/* Peer-reviewed / conference output. cert = thumb name of the matching certificate (opens it). */
+const PUBLICATIONS = [
+  {
+    type: "Conference paper · Co-author & presenter",
+    title: "Analysis and Prediction of E-Commerce Supply Chain Carbon Emissions Using Secondary Data-Based Machine Learning Algorithms",
+    authors: ["Sulfuadi, A. A.", "Baihaqi, M. I.", "Pratama, F. A.", "Habumuremyi, J. D.", "Rahmayani, M. F."],
+    me: "Habumuremyi, J. D.",
+    venue: "9th International Conference on Industrial, Mechanical, Electrical, and Chemical Engineering (ICIMECE)",
+    place: "Universitas Sebelas Maret, Surakarta, Indonesia",
+    date: "29 Sep 2026",
+    cert: "certificate-of-the-icimece-2026.jpg",
+    album: "icimece-2026"
+  }
+];
+
 const PROJECTS = [
   {
     title: "Grain-by-Grain Rice Quality Inspection",
-    kind: "Live research · Da-Yeh University",
+    kind: "Ongoing research · Da-Yeh University",
     stack: ["YOLO11-seg", "Roboflow", "OpenCV", "Python", "Excel"],
     text: "Instance segmentation of every rice kernel under front and back lighting, then rule-based grading of damaged, heat-damaged, broken, chalky and odd-shaped grains — with reports that recalculate in Excel with zero errors.",
-    feature: true
-  },
-  {
-    title: "E-Commerce Supply Chain Carbon Emissions",
-    kind: "Co-authored paper · 9th ICIMECE 2026",
-    stack: ["Machine Learning", "Secondary Data", "Prediction"],
-    text: "“Analysis and Prediction of E-Commerce Supply Chain Carbon Emissions Using Secondary Data-Based Machine Learning Algorithms” — presented at ICIMECE 2026, Universitas Sebelas Maret, Surakarta.",
     feature: true
   },
   {
@@ -95,44 +106,60 @@ const PROJECTS = [
   }
 ];
 
-/* Certificates: file = name inside assets/certs/files, thumb = name inside assets/certs/thumbs */
+/* Certificate folders (shown as folders under "Certificate library"). */
+const FOLDERS = [
+  { id: "data",       name: "Data & Analytics",                 icon: "◫", note: "IBM data analysis, visualization & machine-learning track" },
+  { id: "agri",       name: "Agriculture & Agribusiness",       icon: "❀", note: "Agribusiness e-Academy courses and AI in agriculture" },
+  { id: "innovation", name: "Innovation, IP & Business",        icon: "✦", note: "Patents, TRIZ, innovation challenges and change management" },
+  { id: "design",     name: "Design, Engineering & Programming", icon: "⌬", note: "CAD, UX design and Python programming" },
+  { id: "events",     name: "Seminars & Workshops",             icon: "◎", note: "International seminars, workshops and university events" }
+];
+
+/* Certificates: file = name inside assets/certs/files, thumb = name inside assets/certs/thumbs.
+   featured: true → large card at the top of "Awards & Certifications"; otherwise folder: <FOLDERS id>. */
 const CERTS = [
-  // ---- Awards
-  { cat: "Awards", title: "1st Winner — IDEA Champion 2.0", org: "National Innovation & Solution Challenges · UII", date: "28 Nov 2025", thumb: "jean-de-dieu-habumuremyi-idea-champion-2-0.jpg", file: "jean-de-dieu-habumuremyi-idea-champion-2-0.pdf", star: true, badge: "🥇 1st Place" },
-  { cat: "Professional", title: "CAPM® — Certified Associate in Project Management", org: "Project Management Institute (PMI)", date: "May 2026 – May 2029", thumb: "pmi-capm.jpg", file: "pmi-capm.pdf", star: true, badge: "✔ PMI Certified" },
-  { cat: "Awards", title: "3rd Place — 12th International Business Plan Competition (IBPC)", org: "SolBridge International School of Business · Woosong University, Korea", date: "17 Jan 2025", thumb: "woosong-university-certificate.jpg", file: "woosong-university-certificate.pdf", star: true, badge: "🥉 3rd Place" },
-  { cat: "Awards", title: "Finalist — IDEA Champion 2.0", org: "Universitas Islam Indonesia", date: "28 Nov 2025", thumb: "jean-de-dieu-habumuremyi-2-1.jpg", file: "jean-de-dieu-habumuremyi-2-1.pdf" },
-  // ---- Research
-  { cat: "Research", title: "Paper Presenter & Co-author — 9th ICIMECE", org: "Universitas Sebelas Maret, Surakarta", date: "29 Sep 2026", thumb: "certificate-of-the-icimece-2026.jpg", file: "certificate-of-the-icimece-2026.pdf", star: true, badge: "📄 Co-author" },
-  { cat: "Research", title: "Committee — SIMAN Talks 2024", org: "Integrated Manufacturing System Lab, UII", date: "4 Jan 2025", thumb: "certificate-siman.jpg", file: "certificate-siman.jpg" },
-  // ---- Professional
-  { cat: "Professional", title: "Introduction to the Patent Cooperation Treaty", org: "WIPO Academy", date: "15 May 2025", thumb: "pct101e25.jpg", file: "pct101e25.pdf" },
-  { cat: "Professional", title: "Design for Patentability Workshop (TRIZ)", org: "Growth Hub UII × INTRIZ × MyTRIZ", date: "1–2 Dec 2023", thumb: "93-sertifikat-dfp-jean-de-dieu-habumuremyi.jpg", file: "93-sertifikat-dfp-jean-de-dieu-habumuremyi.pdf" },
-  { cat: "Professional", title: "Data Analytics Essentials (Badge)", org: "IBM · Coursera", date: "Mar 2024", thumb: "data-analytics-essentials-badge20240307-34-5c4le1.jpg", file: "data-analytics-essentials-badge20240307-34-5c4le1.pdf" },
-  // ---- Courses
-  { cat: "Courses", title: "Creating an Investment-Ready Agribusiness — Grade 100/100", org: "Agribusiness e-Academy · GIZ × atingi", date: "29 May 2026", thumb: "agri-investment-ready.jpg", file: "agri-investment-ready.pdf" },
-  { cat: "Courses", title: "Climate Smart Agribusiness: Adaptation — Grade 94/100", org: "Agribusiness e-Academy · GIZ × atingi", date: "29 May 2026", thumb: "agri-climate-smart.jpg", file: "agri-climate-smart.pdf" },
-  { cat: "Courses", title: "Business Model Canvas for Agribusinesses — Grade 95.83/100", org: "Agribusiness e-Academy · GIZ × atingi", date: "28 May 2026", thumb: "agri-business-model-canvas.jpg", file: "agri-business-model-canvas.pdf" },
-  { cat: "Courses", title: "Data Analysis & Visualization Foundations (Specialization)", org: "IBM · Coursera", date: "Jul 2024", thumb: "coursera-r4p4ah7z94cr-dt.jpg", file: "coursera-r4p4ah7z94cr-dt.pdf" },
-  { cat: "Courses", title: "Exploratory Data Analysis for Machine Learning", org: "IBM · Coursera", date: "Nov 2024", thumb: "coursera-gkf6fosyk5z5.jpg", file: "coursera-gkf6fosyk5z5.pdf" },
-  { cat: "Courses", title: "Assessment for Data Analysis & Visualization", org: "IBM · Coursera", date: "Jul 2024", thumb: "coursera-jhyaf8m5tur4.jpg", file: "coursera-jhyaf8m5tur4.pdf" },
-  { cat: "Courses", title: "Data Visualization & Dashboards with Excel and Cognos", org: "IBM · Coursera", date: "Jun 2024", thumb: "coursera-cqjzz2e2tu3c.jpg", file: "coursera-cqjzz2e2tu3c.pdf" },
-  { cat: "Courses", title: "Excel Basics for Data Analysis", org: "IBM · Coursera", date: "Apr 2024", thumb: "coursera-su3tgssuwlm5.jpg", file: "coursera-su3tgssuwlm5.pdf" },
-  { cat: "Courses", title: "Introduction to Data Analytics", org: "IBM · Coursera", date: "Feb 2024", thumb: "coursera-e984n9u5pafa.jpg", file: "coursera-e984n9u5pafa.pdf" },
-  { cat: "Courses", title: "Mechanical Engineering Design & Manufacturing with Fusion 360", org: "Autodesk · Coursera", date: "Jan 2024", thumb: "coursera-4aw5ampbp6rf.jpg", file: "coursera-4aw5ampbp6rf.pdf" },
-  { cat: "Courses", title: "Foundations of User Experience (UX) Design", org: "Google · Coursera", date: "May 2024", thumb: "coursera-j8rkvzplhymn.jpg", file: "coursera-j8rkvzplhymn.pdf" },
-  { cat: "Courses", title: "Programming for Everybody (Python)", org: "University of Michigan · Coursera", date: "Nov 2023", thumb: "coursera-ar8wpq5wen55.jpg", file: "coursera-ar8wpq5wen55.pdf" },
-  { cat: "Courses", title: "UX Design: From Concept to Prototype", org: "University of Michigan · Coursera", date: "Nov 2023", thumb: "coursera-bx46dv4wgl8a.jpg", file: "coursera-bx46dv4wgl8a.pdf" },
-  { cat: "Courses", title: "Removing Barriers to Change", org: "Wharton, University of Pennsylvania · Coursera", date: "Oct 2023", thumb: "coursera-35elk93xkg4s-rbtc.jpg", file: "coursera-35elk93xkg4s-rbtc.pdf" },
-  // ---- Seminars & workshops
-  { cat: "Seminars", title: "AI and its Application in Agriculture — Lecture Series", org: "Davao del Sur State College × UII", date: "7 Jun 2024", thumb: "jean-de-dieu-habumuremyi-ai-in-agriculture.jpg", file: "jean-de-dieu-habumuremyi-ai-in-agriculture.pdf" },
-  { cat: "Seminars", title: "Transforming Education Through AI — Lecture Series", org: "Universitas Islam Indonesia", date: "30 Nov 2023", thumb: "cert-2023-nov.jpg", file: "cert-2023-nov.pdf" },
-  { cat: "Seminars", title: "NUNI Seminar #9 — Impact of AI on Learning Productivity", org: "NUNI International Seminar Series", date: "9 May 2025", thumb: "certificate-nuni-seminar-series-9-jean-de-dieu-habumuremyi.jpg", file: "certificate-nuni-seminar-series-9-jean-de-dieu-habumuremyi.pdf" },
-  { cat: "Seminars", title: "NUNI Seminar #9 — Complex Networks: Topological Analysis", org: "NUNI International Seminar Series", date: "5 May 2025", thumb: "cert-2025-jun.jpg", file: "cert-2025-jun.png" },
-  { cat: "Seminars", title: "IDEA Champion 2.0 Mentoring — Turning Ideas into Impact", org: "Universitas Islam Indonesia", date: "23 Nov 2025", thumb: "jean-de-dieu-habumuremyi-4.jpg", file: "jean-de-dieu-habumuremyi-4.pdf" },
-  { cat: "Seminars", title: "Digital Literacy & Cybersecurity Workshop", org: "Culture and Learning Center, UII", date: "4 Feb 2026", thumb: "jean-de-dieu-habumyuremyi-digital.jpg", file: "jean-de-dieu-habumyuremyi-digital.pdf" },
-  { cat: "Seminars", title: "Kumamoto University & Study in Japan Info Session", org: "Kumamoto University · UII", date: "2 Dec 2025", thumb: "uii-jean-de-dieu.jpg", file: "uii-jean-de-dieu.pdf" },
-  { cat: "Seminars", title: "International Library User Training", org: "Directorate of Library, UII", date: "1 Nov 2025", thumb: "certificate-jean-de-dieu-habumuremyi.jpg", file: "certificate-jean-de-dieu-habumuremyi.pdf" }
+  // ---- Featured
+  { featured: true, title: "1st Winner — IDEA Champion 2.0", org: "National Innovation & Solution Challenges · UII", date: "28 Nov 2025", thumb: "jean-de-dieu-habumuremyi-idea-champion-2-0.jpg", file: "jean-de-dieu-habumuremyi-idea-champion-2-0.pdf", badge: "🥇 1st Place" },
+  { featured: true, title: "CAPM® — Certified Associate in Project Management", org: "Project Management Institute (PMI)", date: "May 2026 – May 2029", thumb: "pmi-capm.jpg", file: "pmi-capm.pdf", badge: "✔ PMI Certified" },
+  { featured: true, title: "3rd Place — 12th International Business Plan Competition (IBPC)", org: "SolBridge International School of Business · Woosong University, Korea", date: "17 Jan 2025", thumb: "woosong-university-certificate.jpg", file: "woosong-university-certificate.pdf", badge: "🥉 3rd Place" },
+  { featured: true, title: "Paper Presenter & Co-author — 9th ICIMECE", org: "Universitas Sebelas Maret, Surakarta", date: "29 Sep 2026", thumb: "certificate-of-the-icimece-2026.jpg", file: "certificate-of-the-icimece-2026.pdf", badge: "📄 Co-author" },
+
+  // ---- Data & Analytics
+  { folder: "data", title: "Data Analysis & Visualization Foundations (Specialization)", org: "IBM · Coursera", date: "Jul 2024", thumb: "coursera-r4p4ah7z94cr-dt.jpg", file: "coursera-r4p4ah7z94cr-dt.pdf" },
+  { folder: "data", title: "Exploratory Data Analysis for Machine Learning", org: "IBM · Coursera", date: "Nov 2024", thumb: "coursera-gkf6fosyk5z5.jpg", file: "coursera-gkf6fosyk5z5.pdf" },
+  { folder: "data", title: "Data Analytics Essentials (Badge)", org: "IBM · Coursera", date: "Mar 2024", thumb: "data-analytics-essentials-badge20240307-34-5c4le1.jpg", file: "data-analytics-essentials-badge20240307-34-5c4le1.pdf" },
+  { folder: "data", title: "Assessment for Data Analysis & Visualization", org: "IBM · Coursera", date: "Jul 2024", thumb: "coursera-jhyaf8m5tur4.jpg", file: "coursera-jhyaf8m5tur4.pdf" },
+  { folder: "data", title: "Data Visualization & Dashboards with Excel and Cognos", org: "IBM · Coursera", date: "Jun 2024", thumb: "coursera-cqjzz2e2tu3c.jpg", file: "coursera-cqjzz2e2tu3c.pdf" },
+  { folder: "data", title: "Excel Basics for Data Analysis", org: "IBM · Coursera", date: "Apr 2024", thumb: "coursera-su3tgssuwlm5.jpg", file: "coursera-su3tgssuwlm5.pdf" },
+  { folder: "data", title: "Introduction to Data Analytics", org: "IBM · Coursera", date: "Feb 2024", thumb: "coursera-e984n9u5pafa.jpg", file: "coursera-e984n9u5pafa.pdf" },
+
+  // ---- Agriculture & Agribusiness
+  { folder: "agri", title: "Creating an Investment-Ready Agribusiness — Grade 100/100", org: "Agribusiness e-Academy · GIZ × atingi", date: "29 May 2026", thumb: "agri-investment-ready.jpg", file: "agri-investment-ready.pdf" },
+  { folder: "agri", title: "Climate Smart Agribusiness: Adaptation — Grade 94/100", org: "Agribusiness e-Academy · GIZ × atingi", date: "29 May 2026", thumb: "agri-climate-smart.jpg", file: "agri-climate-smart.pdf" },
+  { folder: "agri", title: "Business Model Canvas for Agribusinesses — Grade 95.83/100", org: "Agribusiness e-Academy · GIZ × atingi", date: "28 May 2026", thumb: "agri-business-model-canvas.jpg", file: "agri-business-model-canvas.pdf" },
+  { folder: "agri", title: "AI and its Application in Agriculture — Lecture Series", org: "Davao del Sur State College × UII", date: "7 Jun 2024", thumb: "jean-de-dieu-habumuremyi-ai-in-agriculture.jpg", file: "jean-de-dieu-habumuremyi-ai-in-agriculture.pdf" },
+
+  // ---- Innovation, IP & Business
+  { folder: "innovation", title: "Finalist — IDEA Champion 2.0", org: "Universitas Islam Indonesia", date: "28 Nov 2025", thumb: "jean-de-dieu-habumuremyi-2-1.jpg", file: "jean-de-dieu-habumuremyi-2-1.pdf" },
+  { folder: "innovation", title: "IDEA Champion 2.0 Mentoring — Turning Ideas into Impact", org: "Universitas Islam Indonesia", date: "23 Nov 2025", thumb: "jean-de-dieu-habumuremyi-4.jpg", file: "jean-de-dieu-habumuremyi-4.pdf" },
+  { folder: "innovation", title: "Introduction to the Patent Cooperation Treaty", org: "WIPO Academy", date: "15 May 2025", thumb: "pct101e25.jpg", file: "pct101e25.pdf" },
+  { folder: "innovation", title: "Design for Patentability Workshop (TRIZ)", org: "Growth Hub UII × INTRIZ × MyTRIZ", date: "1–2 Dec 2023", thumb: "93-sertifikat-dfp-jean-de-dieu-habumuremyi.jpg", file: "93-sertifikat-dfp-jean-de-dieu-habumuremyi.pdf" },
+  { folder: "innovation", title: "Removing Barriers to Change", org: "Wharton, University of Pennsylvania · Coursera", date: "Oct 2023", thumb: "coursera-35elk93xkg4s-rbtc.jpg", file: "coursera-35elk93xkg4s-rbtc.pdf" },
+
+  // ---- Design, Engineering & Programming
+  { folder: "design", title: "Mechanical Engineering Design & Manufacturing with Fusion 360", org: "Autodesk · Coursera", date: "Jan 2024", thumb: "coursera-4aw5ampbp6rf.jpg", file: "coursera-4aw5ampbp6rf.pdf" },
+  { folder: "design", title: "Foundations of User Experience (UX) Design", org: "Google · Coursera", date: "May 2024", thumb: "coursera-j8rkvzplhymn.jpg", file: "coursera-j8rkvzplhymn.pdf" },
+  { folder: "design", title: "UX Design: From Concept to Prototype", org: "University of Michigan · Coursera", date: "Nov 2023", thumb: "coursera-bx46dv4wgl8a.jpg", file: "coursera-bx46dv4wgl8a.pdf" },
+  { folder: "design", title: "Programming for Everybody (Python)", org: "University of Michigan · Coursera", date: "Nov 2023", thumb: "coursera-ar8wpq5wen55.jpg", file: "coursera-ar8wpq5wen55.pdf" },
+
+  // ---- Seminars & Workshops
+  { folder: "events", title: "Committee — SIMAN Talks 2024", org: "Integrated Manufacturing System Lab, UII", date: "4 Jan 2025", thumb: "certificate-siman.jpg", file: "certificate-siman.jpg" },
+  { folder: "events", title: "NUNI Seminar #9 — Impact of AI on Learning Productivity", org: "NUNI International Seminar Series", date: "9 May 2025", thumb: "certificate-nuni-seminar-series-9-jean-de-dieu-habumuremyi.jpg", file: "certificate-nuni-seminar-series-9-jean-de-dieu-habumuremyi.pdf" },
+  { folder: "events", title: "NUNI Seminar #9 — Complex Networks: Topological Analysis", org: "NUNI International Seminar Series", date: "5 May 2025", thumb: "cert-2025-jun.jpg", file: "cert-2025-jun.png" },
+  { folder: "events", title: "Transforming Education Through AI — Lecture Series", org: "Universitas Islam Indonesia", date: "30 Nov 2023", thumb: "cert-2023-nov.jpg", file: "cert-2023-nov.pdf" },
+  { folder: "events", title: "Digital Literacy & Cybersecurity Workshop", org: "Culture and Learning Center, UII", date: "4 Feb 2026", thumb: "jean-de-dieu-habumyuremyi-digital.jpg", file: "jean-de-dieu-habumyuremyi-digital.pdf" },
+  { folder: "events", title: "Kumamoto University & Study in Japan Info Session", org: "Kumamoto University · UII", date: "2 Dec 2025", thumb: "uii-jean-de-dieu.jpg", file: "uii-jean-de-dieu.pdf" },
+  { folder: "events", title: "International Library User Training", org: "Directorate of Library, UII", date: "1 Nov 2025", thumb: "certificate-jean-de-dieu-habumuremyi.jpg", file: "certificate-jean-de-dieu-habumuremyi.pdf" }
 ];
 
 /* Gallery albums — add photo file names (inside gallery/<folder>/) to "photos".
