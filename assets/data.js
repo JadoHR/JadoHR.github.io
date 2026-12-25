@@ -173,6 +173,7 @@ const CERTS = [
 
   // ---- Seminars & Workshops
   { folder: "events", title: "Committee — SIMAN Talks 2024", org: "Integrated Manufacturing System Lab, UII", date: "4 Jan 2025", thumb: "certificate-siman.jpg", file: "certificate-siman.jpg" },
+  { folder: "events", title: "NUNI International Seminar — Mapping a Niche: Audiences, Revenue & Local Connections at Hokkaido Wilds", org: "NUNI · Nationwide University Network in Indonesia", date: "17 Nov 2026", thumb: "nuni-seminar-hokkaido-wilds-2026.jpg", file: "nuni-seminar-hokkaido-wilds-2026.pdf" },
   { folder: "events", title: "NUNI Seminar #9 — Impact of AI on Learning Productivity", org: "NUNI International Seminar Series", date: "9 May 2025", thumb: "certificate-nuni-seminar-series-9-jean-de-dieu-habumuremyi.jpg", file: "certificate-nuni-seminar-series-9-jean-de-dieu-habumuremyi.pdf" },
   { folder: "events", title: "NUNI Seminar #9 — Complex Networks: Topological Analysis", org: "NUNI International Seminar Series", date: "5 May 2025", thumb: "cert-2025-jun.jpg", file: "cert-2025-jun.png" },
   { folder: "events", title: "Transforming Education Through AI — Lecture Series", org: "Universitas Islam Indonesia", date: "30 Nov 2023", thumb: "cert-2023-nov.jpg", file: "cert-2023-nov.pdf" },
