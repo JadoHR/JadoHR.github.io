@@ -29,6 +29,25 @@ const EXPERIENCE = [
     ]
   },
   {
+    role: "Finalist — 2026 National AI Project Creativity Competition",
+    org: "National University of Tainan (NUTN), Taiwan",
+    when: "19 Dec 2026",
+    tag: "Competition",
+    points: [
+      "Reached the final round of the national competition (全國 AI 專題創意競賽) as team leader and presented our project at the final exhibition."
+    ]
+  },
+  {
+    role: "Semiconductor Industry Visit — Macronix & TSMC Museum of Innovation",
+    org: "IIPP Exchange Activities · Hsinchu Science Park, Taiwan",
+    when: "18 Dec 2026",
+    tag: "Industry Visit",
+    points: [
+      "Compared two semiconductor business models: Macronix, which designs, manufactures and sells its own memory chips (IDM), and TSMC, the pure-play foundry that only makes chips designed by its customers.",
+      "Saw how flash memory works inside everyday products, from car dashboards and e-bikes to wearables, and why reliability and process control matter so much in chip manufacturing."
+    ]
+  },
+  {
     role: "Engineering Design Team Member",
     org: "Gatotkaca Unisi EV Research Team, UII",
     when: "Jun 2025 – Present",
@@ -170,6 +189,18 @@ const GALLERY = [
     when: "Nov 2026 – Jan 2027", where: "D Infinity Studio · Changhua, Taiwan",
     note: "Research internship on YOLO-based AOI for grain-by-grain rice inspection, under PI Prof. Yuh-Wen Chen.",
     photos: ["dayeh-lab-05.jpg", "dayeh-lab-01.jpg", "dayeh-lab-03.jpg", "dayeh-lab-02.jpg", "dayeh-lab-06.jpg"]
+  },
+  {
+    folder: "nutn-ai-2026", title: "National AI Project Creativity Competition", tag: "Finalist",
+    when: "19 Dec 2026", where: "National University of Tainan · Tainan, Taiwan",
+    note: "Our team reached the final of the 2026 competition and presented our project here.",
+    photos: ["nutn-01-team.jpg", "nutn-02-stage.jpg", "nutn-03-hall.jpg", "nutn-04-venue.jpg", "nutn-05-campus.jpg"]
+  },
+  {
+    folder: "hsinchu-2026", title: "IIPP Exchange — Macronix & TSMC Museum", tag: "Industry Visit",
+    when: "18 Dec 2026", where: "Hsinchu Science Park · Hsinchu, Taiwan",
+    note: "A day with IIPP interns from around the world inside Taiwan’s semiconductor industry: the Macronix showroom and the TSMC Museum of Innovation.",
+    photos: ["hsinchu-01-group.jpg", "hsinchu-02-macronix-visit.jpg", "hsinchu-03-tsmc-tour.jpg", "hsinchu-05-tsmc-cleanroom.jpg", "hsinchu-04-macronix-ic.jpg", "hsinchu-06-automotive.jpg", "hsinchu-07-macronix-lobby.jpg", "hsinchu-08-chip-art.jpg", "hsinchu-09-friends.jpg"]
   },
   {
     folder: "icimece-2026", title: "ICIMECE 2026", tag: "Co-authored paper",
