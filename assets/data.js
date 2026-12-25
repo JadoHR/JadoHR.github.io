@@ -201,7 +201,7 @@ const GALLERY = [
     folder: "hsinchu-2026", title: "IIPP Exchange — Macronix & TSMC Museum", tag: "Industry Visit",
     when: "18 Dec 2026", where: "Hsinchu Science Park · Hsinchu, Taiwan",
     note: "A day with IIPP interns from around the world inside Taiwan’s semiconductor industry: the Macronix showroom and the TSMC Museum of Innovation.",
-    photos: ["hsinchu-01-group.jpg", "hsinchu-02-macronix-visit.jpg", "hsinchu-03-tsmc-tour.jpg", "hsinchu-05-tsmc-cleanroom.jpg", "hsinchu-04-macronix-ic.jpg", "hsinchu-06-automotive.jpg", "hsinchu-07-macronix-lobby.jpg", "hsinchu-08-chip-art.jpg", "hsinchu-09-friends.jpg"]
+    photos: ["hsinchu-01-group.jpg", "hsinchu-02-macronix-visit.jpg", "hsinchu-03-tsmc-tour.jpg", "hsinchu-12-macronix-guide.jpg", "hsinchu-10-badge.jpg", "hsinchu-07-macronix-lobby.jpg", "hsinchu-11-founder-magazines.jpg", "hsinchu-04-macronix-ic.jpg", "hsinchu-14-low-power-demo.jpg", "hsinchu-06-automotive.jpg", "hsinchu-15-car-displays.jpg", "hsinchu-13-ebike-shoes.jpg", "hsinchu-16-game-consoles.jpg", "hsinchu-08-chip-art.jpg", "hsinchu-17-tsmc-building.jpg", "hsinchu-18-tsmc-reception.jpg", "hsinchu-19-guided-tour.jpg", "hsinchu-22-innovation-wall.jpg", "hsinchu-05-tsmc-cleanroom.jpg", "hsinchu-21-chips-in-devices.jpg", "hsinchu-20-smart-city.jpg", "hsinchu-24-vr.jpg", "hsinchu-23-economy.jpg", "hsinchu-09-friends.jpg"]
   },
   {
     folder: "icimece-2026", title: "ICIMECE 2026", tag: "Co-authored paper",
