@@ -444,3 +444,10 @@ footer.mono{text-align:center;color:var(--dim);font-size:12px;padding:40px 0 10p
   .lightbox img{max-height:66vh}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}h1 .line>span{transform:none}}
+
+/* current research: contribution box (no process steps) */
+.contrib h3{font:600 22px var(--fh);margin-bottom:10px}
+.contrib p{color:var(--muted);max-width:70ch}
+.contrib ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;padding:0}
+.contrib ul li{padding:12px 18px;border-radius:14px;background:var(--inset);border:1px solid var(--border);font-weight:600;font-size:15px;animation:none}
+.contrib ul li:not(:last-child)::after{content:none}

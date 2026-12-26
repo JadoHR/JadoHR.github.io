@@ -19,7 +19,7 @@
 
   /* ---------- typer ---------- */
   const phrases = [
-    'yolo11-seg --task rice_quality --grain-by-grain',
+    'research --topic "AI in agriculture"',
     'optimise(schedule, makespan↓, lateness↓)',
     'cluster(warehouses, k=auto, metric="haversine")',
     'predict(carbon_emissions, supply_chain="e-commerce")',

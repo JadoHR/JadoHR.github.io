@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jean De Dieu Habumuremyi — Industrial Engineer · Vision AI for Agriculture</title>
-<meta name="description" content="Portfolio of Jean De Dieu Habumuremyi — Industrial Engineering, data analytics, and YOLO-based quality inspection for agriculture.">
+<meta name="description" content="Portfolio of Jean De Dieu Habumuremyi — Industrial Engineering, data analytics, and computer vision for agriculture.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f2ea">
 <!-- light is the default; a visitor's own choice (saved after they click the switch) wins -->
@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f0c'/><ellipse cx='32' cy='32' rx='11' ry='20' fill='none' stroke='%23d8b76a' stroke-width='4' transform='rotate(30 32 32)'/></svg>">
 </head>
 <body>
 
 <div class="loader" id="loader">
   <div class="loader-box"><span></span></div>
-  <p class="mono">initialising inspection pipeline<span class="dots"></span></p>
+  <p class="mono">loading portfolio<span class="dots"></span></p>
 </div>
 
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -57,14 +57,14 @@
       <span class="line"><span>Jean De Dieu</span></span>
       <span class="line"><span class="accent">Habumuremyi</span></span>
     </h1>
-    <p class="lead">Industrial Engineer building <b>vision AI</b> that inspects food the way a factory inspects parts — grain by grain, measured, explainable.</p>
+    <p class="lead">Industrial Engineer working with <b>vision AI</b> for agriculture, so food can be checked as carefully as a factory checks its parts.</p>
     <div class="typer mono" aria-live="polite"><span class="prompt">&gt;</span> <span id="typer"></span><span class="caret"></span></div>
     <div class="hero-cta">
       <a href="#research" class="btn btn-primary">See the research <i>→</i></a>
       <a href="assets/Jean_De_Dieu_Habumuremyi_CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download CV</a>
     </div>
     <ul class="hero-stats">
-      <li><b data-count="1000" data-suffix="+">0</b><span>rice kernels annotated</span></li>
+      <li><b data-count="5000" data-suffix="+">0</b><span>rice grains labeled</span></li>
       <li><b data-count="3.85" data-dec="2">0</b><span>GPA / 4.0</span></li>
       <li><b data-count="30" data-suffix="+">0</b><span>BI dashboards shipped</span></li>
       <li><b data-count="26" id="certCount">0</b><span>certificates &amp; awards</span></li>
@@ -103,7 +103,7 @@
   <div class="about-grid">
     <div class="about-copy reveal">
       <p>I’m a CAPM®-certified Industrial Engineering student from Rwanda, studying in Indonesia and researching in Taiwan. My work sits between <b>operations research</b>, <b>data analytics</b> and <b>computer vision</b>: I like taking a messy physical process — a production line, a warehouse network, a tray of rice — and turning it into something you can measure, optimise and trust.</p>
-      <p>Right now I’m in Taiwan on the <b>International Internship Pilot Program (IIPP)</b>, building a YOLO-based inspection pipeline that grades rice kernel-by-kernel for a partner rice mill — from lighting setup and annotation to automated quality reports.</p>
+      <p>Right now I’m in Taiwan on the <b>International Internship Pilot Program (IIPP)</b>, assisting Prof. Yuh-Wen Chen’s ongoing research on AI for rice quality at Da-Yeh University. My contribution is labeling rice images, preparing the data, and helping with testing and reports.</p>
     </div>
     <aside class="facts glass reveal" aria-label="At a glance">
       <p class="mono kicker">At a glance</p>
@@ -158,15 +158,15 @@
   <p class="mono kicker reveal">Publications &amp; conferences</p>
   <div class="pubs" id="pubs"></div>
 
-  <p class="mono kicker reveal">Current research · Grain-by-grain rice inspection</p>
-  <div class="pipeline reveal" aria-label="Rice inspection pipeline">
-    <ol>
-      <li><span class="mono">01</span><b>Capture</b><small>front + back lighting</small></li>
-      <li><span class="mono">02</span><b>Segment</b><small>YOLO11-seg masks</small></li>
-      <li><span class="mono">03</span><b>Measure</b><small>chalkiness · size · shape</small></li>
-      <li><span class="mono">04</span><b>Grade</b><small>damaged · heat · broken</small></li>
-      <li><span class="mono">05</span><b>Report</b><small>Excel, 0 recalculation errors</small></li>
-    </ol>
+  <p class="mono kicker reveal">Current research · Ongoing at Da-Yeh University</p>
+  <div class="pipeline contrib reveal">
+    <h3>AI for rice quality</h3>
+    <p>This research project is led by <b>Prof. Yuh-Wen Chen</b> at D Infinity Studio, Da-Yeh University. I assist as a research intern, and this is my contribution:</p>
+    <ul>
+      <li>5,000+ rice grains labeled</li>
+      <li>Preparing image data</li>
+      <li>Helping with testing and reports</li>
+    </ul>
   </div>
 
   <p class="mono kicker reveal">Research projects</p>
@@ -283,8 +283,8 @@
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
 </div>
 
-<script src="assets/data.js?v=8"></script>
-<script src="assets/scene.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/data.js?v=9"></script>
+<script src="assets/scene.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>

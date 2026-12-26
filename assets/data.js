@@ -21,11 +21,11 @@ const EXPERIENCE = [
     org: "Da-Yeh University · D Infinity Studio, Taiwan",
     when: "2 Nov 2026 – 30 Jan 2027",
     live: true,
-    tag: "Agri-AI · AOI",
+    tag: "AI in agriculture",
     points: [
       "Taiwan International Internship Pilot Program (IIPP), funded by NSTC, under PI Prof. Yuh-Wen Chen.",
-      "Building a YOLO11 instance-segmentation dataset for grain-by-grain rice quality inspection with an industry partner rice mill.",
-      "Python/OpenCV tools for chalkiness measurement, automated Excel QC reports, and COCO / YOLO-seg exports for Jetson edge deployment."
+      "Assisting the professor’s ongoing research on AI for rice quality; labeled more than 5,000 rice grains.",
+      "Preparing image data and helping with testing and reports."
     ]
   },
   {
@@ -99,10 +99,10 @@ const PUBLICATIONS = [
 
 const PROJECTS = [
   {
-    title: "Grain-by-Grain Rice Quality Inspection",
-    kind: "Ongoing research · Da-Yeh University",
-    stack: ["YOLO11-seg", "Roboflow", "OpenCV", "Python", "Excel"],
-    text: "Instance segmentation of every rice kernel under front and back lighting, then rule-based grading of damaged, heat-damaged, broken, chalky and odd-shaped grains — with reports that recalculate in Excel with zero errors.",
+    title: "AI for Rice Quality",
+    kind: "Ongoing research · Led by Prof. Yuh-Wen Chen, Da-Yeh University",
+    stack: ["Computer Vision", "Image Labeling", "Python"],
+    text: "The professor’s research project on using computer vision for rice quality. I contribute as a research intern by labeling rice images, preparing the data, and helping with testing and reports.",
     feature: true
   },
   {
@@ -188,7 +188,7 @@ const GALLERY = [
   {
     folder: "dayeh-lab", title: "Da-Yeh University Lab", tag: "IIPP Internship",
     when: "Nov 2026 – Jan 2027", where: "D Infinity Studio · Changhua, Taiwan",
-    note: "Research internship on YOLO-based AOI for grain-by-grain rice inspection, under PI Prof. Yuh-Wen Chen.",
+    note: "Research internship on AI in agriculture, under PI Prof. Yuh-Wen Chen.",
     photos: ["dayeh-lab-05.jpg", "dayeh-lab-01.jpg", "dayeh-lab-03.jpg", "dayeh-lab-02.jpg", "dayeh-lab-06.jpg"]
   },
   {
