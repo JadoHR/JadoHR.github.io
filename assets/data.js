@@ -24,7 +24,7 @@ const EXPERIENCE = [
     tag: "AI in agriculture",
     points: [
       "Taiwan International Internship Pilot Program (IIPP), funded by NSTC, under PI Prof. Yuh-Wen Chen.",
-      "Assisting the professor’s ongoing research on AI for rice quality; labeled more than 5,000 rice grains.",
+      "Contributing to ongoing research on AI in agriculture, using computer vision to check the quality of agricultural products.",
       "Preparing image data and helping with testing and reports."
     ]
   },
@@ -99,10 +99,10 @@ const PUBLICATIONS = [
 
 const PROJECTS = [
   {
-    title: "AI for Rice Quality",
-    kind: "Ongoing research · Led by Prof. Yuh-Wen Chen, Da-Yeh University",
-    stack: ["Computer Vision", "Image Labeling", "Python"],
-    text: "The professor’s research project on using computer vision for rice quality. I contribute as a research intern by labeling rice images, preparing the data, and helping with testing and reports.",
+    title: "Computer Vision for Agricultural Product Quality",
+    kind: "Ongoing research · Da-Yeh University",
+    stack: ["Computer Vision", "Machine Learning", "Python"],
+    text: "A university research project on AI in agriculture that uses computer vision to check the quality of agricultural products. I contribute as a research intern.",
     feature: true
   },
   {
@@ -188,7 +188,7 @@ const GALLERY = [
   {
     folder: "dayeh-lab", title: "Da-Yeh University Lab", tag: "IIPP Internship",
     when: "Nov 2026 – Jan 2027", where: "D Infinity Studio · Changhua, Taiwan",
-    note: "Research internship on AI in agriculture, under PI Prof. Yuh-Wen Chen.",
+    note: "Research internship on AI in agriculture.",
     photos: ["dayeh-lab-05.jpg", "dayeh-lab-01.jpg", "dayeh-lab-03.jpg", "dayeh-lab-02.jpg", "dayeh-lab-06.jpg"]
   },
   {
